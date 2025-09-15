@@ -1,6 +1,7 @@
+import 'dart:developer' as dev;
 import 'dart:io';
 import 'dart:math';
-import 'dart:developer' as dev;
+
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -30,6 +31,7 @@ class _NBAChatPageState extends State<NBAChatPage> {
   List<String> userDetail = [];
   String deviceid = "";
   final ThemeController themeController = Get.find<ThemeController>();
+
   Future<List<String>> getUser() async {
     var userDel = await sharedPref.readStringList("userDet") ?? <String>[];
     setState(() {
@@ -140,7 +142,7 @@ class _NBAChatPageState extends State<NBAChatPage> {
 
   void fetchHistory() async {
     var result = await pubNub.batch.fetchMessages({channelName},
-        count: 10); // Fetching 10 previous messages
+        count: 100); // Fetching 10 previous messages
     List<BatchHistoryResultEntry> historyResults =
         result.channels[channelName] ?? [];
     setState(() {
@@ -283,8 +285,8 @@ class _NBAChatPageState extends State<NBAChatPage> {
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(4.0),
                         borderSide: const BorderSide(
-                          color: ProjectColors
-                              .bottomnavselectedcolor, // Border color when focused
+                          color: ProjectColors.bottomnavselectedcolor,
+                          // Border color when focused
                           width: 1.0,
                         ),
                       ),
