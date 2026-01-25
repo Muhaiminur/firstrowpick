@@ -140,7 +140,7 @@ class _GlobalChatState extends State<GlobalChat> {
 
   void fetchHistory() async {
     var result = await pubNub.batch.fetchMessages({channelName},
-        count: 100); // Fetching 10 previous messages
+        count: 100); // Fetching 100 previous messages
     List<BatchHistoryResultEntry> historyResults =
         result.channels[channelName] ?? [];
     setState(() {
