@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:halftimepick/controllers/events_controller.dart';
 import 'package:halftimepick/controllers/themeController.dart';
 import 'package:halftimepick/views/screens/games/scoreItem.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class WnbaGamesList extends StatelessWidget {
   const WnbaGamesList({
@@ -12,6 +13,7 @@ class WnbaGamesList extends StatelessWidget {
   });
 
   final ThemeController themeController;
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<EventController>(builder: (controller) {
@@ -35,13 +37,22 @@ class WnbaGamesList extends StatelessWidget {
                 )
               : Center(
                   heightFactor: 3,
-                  child: Text(
-                    "Please Check SPECIAL",
-                    style: TextStyle(
+                  child: InkWell(
+                    onTap: () async {
+                      final Uri url = Uri.parse("https://firstrowpick.com");
+                      await launchUrl(url,
+                          mode: LaunchMode.externalApplication);
+                    },
+                    child: Text(
+                      "Go to FirstRowPick.Com",
+                      style: TextStyle(
                         fontSize: 18,
                         color: themeController.isDarkMode.value
                             ? Colors.white
-                            : Colors.black),
+                            : Colors.black,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
                   ),
                 )
           : Center(

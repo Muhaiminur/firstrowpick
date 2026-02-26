@@ -299,7 +299,7 @@ class _ScoreItemState extends State<ScoreItem> {
                       borderRadius: BorderRadius.circular(15),
                       color: ProjectColors.secondaryTextColor),
                   child: const Text(
-                    "View Live",
+                    "View",
                     style: TextStyle(
                         color: Colors.white, fontWeight: FontWeight.w600),
                   ),

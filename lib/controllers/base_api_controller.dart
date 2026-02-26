@@ -5,7 +5,8 @@ import 'interceptor.dart';
 class BaseApiController extends GetxController with StateMixin<dynamic> {
   //static String baseUrl = "https://therundown-therundown-v1.p.rapidapi.com/";
   //static String baseUrl = "https://halftimepick.accountta.com/api/";
-  static String baseUrl = "https://halftimepick.laravel-script.com/api/";
+  //static String baseUrl = "https://halftimepick.laravel-script.com/api/";
+  static String baseUrl = "https://app.firstrowpick.com/api/";
   static String baseUrl2 =
       "https://allscores.p.rapidapi.com/api/allscores/news";
 
