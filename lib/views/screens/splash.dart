@@ -201,11 +201,11 @@ class _SplashState extends State<Splash> {
 
   /// Open Play Store / App Store
   Future<void> openStorePage() async {
-    const androidUrl = "market://details?id=asia.ifarmer.investor";
+    const androidUrl = "market://details?id=com.app.firstrowpick";
     const androidWebUrl =
-        "https://play.google.com/store/apps/details?id=asia.ifarmer.investor";
+        "https://play.google.com/store/apps/details?id=com.app.firstrowpick";
 
-    const iosUrl = "https://apps.apple.com/app/id1517599779";
+    const iosUrl = "https://apps.apple.com/app/id6463145154";
 
     if (Platform.isAndroid) {
       if (await canLaunchUrl(Uri.parse(androidUrl))) {
