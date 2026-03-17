@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:halftimepick/controllers/themeController.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class WebsiteView extends StatefulWidget {
@@ -54,16 +55,25 @@ class _WebsiteViewState extends State<WebsiteView> {
     final double screenHeight = MediaQuery.of(context).size.height;
     final double screenHeightWithoutAppBarAndBottomNavigationBar =
         screenHeight - bottomNavigationBarHeight;
-    return loaded
-        ? SizedBox(
-            height: screenHeightWithoutAppBarAndBottomNavigationBar,
-            child: WebViewWidget(controller: controller))
-        : Center(
-            heightFactor: 4,
-            child: CupertinoActivityIndicator(
-                color: themeController.isDarkMode.value
-                    ? Colors.white
-                    : Colors.grey),
-          );
+    return Center(
+      heightFactor: 3,
+      child: InkWell(
+        onTap: () async {
+          final Uri url = Uri.parse("https://firstrowpick.com");
+          await launchUrl(url,
+              mode: LaunchMode.externalApplication);
+        },
+        child: Text(
+          "Go to FirstRowPick.Com",
+          style: TextStyle(
+            fontSize: 18,
+            color: themeController.isDarkMode.value
+                ? Colors.white
+                : Colors.black,
+            decoration: TextDecoration.underline,
+          ),
+        ),
+      ),
+    );
   }
 }
